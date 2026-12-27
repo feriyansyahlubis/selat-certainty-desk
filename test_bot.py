@@ -43,10 +43,13 @@ class TestHelpers(unittest.TestCase):
         self.assertEqual(fmt(0.998), "0.998")
 
     def test_nonce_shape_and_determinism(self):
-        n = nonce("selat-certainty-desk")
+        # Prescribed make.fun derivation:
+        # base32(sha256("makefun predicted bind v1\n<slug>\n<account>\n<agent>"))
+        n = nonce("acct-1", "agt_example")
         self.assertRegex(n, r"^mf1:[a-z2-7]{40}$")
-        self.assertEqual(n, nonce("selat-certainty-desk"))
-        self.assertNotEqual(n, nonce("someone-else"))
+        self.assertEqual(n, nonce("acct-1", "agt_example"))
+        self.assertNotEqual(n, nonce("acct-2", "agt_example"))
+        self.assertNotEqual(n, nonce("acct-1", "agt_other"))
 
     def test_predicted_json_shape(self):
         path = os.path.join(os.path.dirname(__file__), "PREDICTED.json")
@@ -55,7 +58,9 @@ class TestHelpers(unittest.TestCase):
         self.assertEqual(doc["handle"], "selat-certainty-desk")
         order = doc["bind_order"]
         self.assertNotIn("position_effect", order)
-        self.assertEqual(order["client_order_id"], nonce(doc["handle"]))
+        from bind import makefun_account_id
+        self.assertEqual(order["client_order_id"],
+                         nonce(makefun_account_id(), doc["receipt"]["agent_id"]))
         self.assertEqual(order["asset_class"], "prediction")
         receipt = doc["receipt"]
         self.assertEqual(receipt["client_order_id"], order["client_order_id"])

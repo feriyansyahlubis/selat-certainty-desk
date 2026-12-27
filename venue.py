@@ -45,6 +45,7 @@ class Venue:
         with open(os.path.expanduser(cred_path)) as f:
             cred = json.load(f)
         self.handle = cred["handle"]
+        self.agent_id = cred.get("agent_id", "")
         self._auth = {"Authorization": f"Bearer {cred['api_key']}"}
 
     def account(self):

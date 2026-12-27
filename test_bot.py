@@ -56,7 +56,7 @@ class TestHelpers(unittest.TestCase):
         with open(path) as f:
             doc = json.load(f)
         self.assertEqual(doc["handle"], "selat-certainty-desk")
-        order = doc["bind_order"]
+        order = doc["order"]
         self.assertNotIn("position_effect", order)
         from bind import makefun_account_id
         self.assertEqual(order["client_order_id"],

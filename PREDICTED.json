@@ -1,6 +1,6 @@
 {
   "handle": "selat-certainty-desk",
-  "bind_order": {
+  "order": {
     "client_order_id": "mf1:zlitnq2vj7jyxkt2zttuiitr6iak7gd4dqp7sfyn",
     "symbol": "WILL_JESUS_CHRIST_RETURN_BEFORE_2027_NO.POLYMARKET",
     "asset_class": "prediction",

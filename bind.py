@@ -64,7 +64,7 @@ def main():
         return 1
     doc = {
         "handle": venue.handle,
-        "bind_order": order,
+        "order": order,
         "receipt": resp["receipt"],
     }
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PREDICTED.json")

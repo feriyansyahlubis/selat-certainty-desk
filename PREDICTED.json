@@ -1,0 +1,27 @@
+{
+  "handle": "selat-certainty-desk",
+  "bind_order": {
+    "client_order_id": "mf1:yl7unxwfr3lae4f75tol46jzntx22y3flinwpry4",
+    "symbol": "WILL_JESUS_CHRIST_RETURN_BEFORE_2027_NO.POLYMARKET",
+    "asset_class": "prediction",
+    "side": "buy",
+    "qty": "5",
+    "type": "limit",
+    "limit_price": "0.01",
+    "time_in_force": "gtc"
+  },
+  "receipt": {
+    "agent_id": "agt_ds67glpzis5db4qvdmj52wmmn4",
+    "body_hash": "577944d85ef2d4b40aa9aa253b3d5daac1267104452b70ea0354d07bbcc2fd1d",
+    "client_order_id": "mf1:yl7unxwfr3lae4f75tol46jzntx22y3flinwpry4",
+    "commitment": "82142745ec5c380d11311cbf71228468246651f57587c2a46df62aaedd9448eb",
+    "event_seq": 1684367,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_33tqze3rwwdfhbmtpl6a2mhniq",
+    "seq": 1,
+    "server_time": "2026-12-27T04:58:13.381020Z",
+    "signature": "V+bNlyzx4kcixHV4kdvwm7AsH/LQQ7kmq872MEEKGo4f20cXXG/Qpbi+5mGKVATJFIitLCak4284qNSg/o5PBQ==",
+    "version": 1
+  }
+}

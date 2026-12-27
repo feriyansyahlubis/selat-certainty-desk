@@ -135,6 +135,13 @@ def main():
             print(" SELL", reason, symbol, order["qty"], "@", limit,
                   "->", json.dumps(resp)[:300])
             positions.pop(symbol, None)
+            if reason == "stop":
+                # Never re-enter a broken thesis: without this the
+                # entry loop would buy the same contract back next
+                # tick while it still screens as "near-certain".
+                stopped = state.setdefault("stopped", [])
+                if symbol not in stopped:
+                    stopped.append(symbol)
 
     # --- entries / top-ups ---
     if equity < EQUITY_NO_BUY:
@@ -151,9 +158,27 @@ def main():
             cluster_notional[cand[3]] = cluster_notional.get(cand[3], 0) + value
     deployed = sum(held_notional.values())
 
+    # Resting buy orders from earlier ticks already claim their target;
+    # stacking another order on top would overshoot the basket sizing
+    # (and burn tagged-order budget) when both eventually fill.
+    resting = set()
+    orders_resp = venue.orders(limit=100)
+    if isinstance(orders_resp, dict):
+        for o in orders_resp.get("items", orders_resp.get("orders", [])):
+            if o.get("side") == "buy" and o.get("status") in (
+                    "accepted", "open", "partially_filled") and not str(
+                    o.get("client_order_id", "")).startswith("mf1:"):
+                # (the mf1:<nonce> bind order rests forever by design
+                # and must not block its own symbol's basket entry)
+                if float(o.get("filled_qty", 0)) < float(o.get("qty", 0)):
+                    resting.add(o.get("symbol"))
+    stopped = set(state.get("stopped", []))
+
     for symbol, slug, outcome, cluster, target, max_ask, tick in candidates:
         if placed >= MAX_ORDERS_PER_TICK:
             break
+        if symbol in stopped or symbol in resting:
+            continue
         held = held_notional.get(symbol, 0.0)
         if held >= TOPUP_FRACTION * target:
             continue

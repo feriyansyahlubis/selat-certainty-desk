@@ -89,7 +89,7 @@ LATE_CANDIDATES = [
      "will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504",
      "No", "fed", 1500, 0.997, 0.001),
     ("WILL_AVENGERS_DOOMSDAY_BE_THE_TOP_GROSSIN_B4292221_NO.POLYMARKET",
-     "will-avengers-doomsday-be-the-top-grossing-movie-of-2026", "No", "movie", 800, 0.996, 0.001),
+     "will-avengers-doomsday-be-the-top-grossing-movie-of-2026", "No", "movie", 800, 0.997, 0.001),
     ("WILL_MANCHESTER_UNITED_WIN_THE_2026_27_EN_37E346E2_NO.POLYMARKET",
      "will-manchester-united-win-the-2026-27-english-premier-league-epl-championship-20260701200428762",
      "No", "sport", 800, 0.999, 0.001),

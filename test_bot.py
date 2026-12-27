@@ -63,5 +63,31 @@ class TestHelpers(unittest.TestCase):
         self.assertTrue(receipt["body_hash"])
 
 
+class TestGammaQuote(unittest.TestCase):
+    def _quote(self, market, outcome):
+        import venue
+        orig = venue._request
+        venue._request = lambda *a, **k: [market]
+        try:
+            return venue.gamma_quote("slug", outcome)
+        finally:
+            venue._request = orig
+
+    def test_no_side_complement(self):
+        m = {"outcomes": '["Yes", "No"]', "bestBid": 0.027, "bestAsk": 0.028,
+             "endDate": "2027-01-01T04:59:00Z", "closed": False}
+        bid, ask, _, _ = self._quote(m, "No")
+        self.assertAlmostEqual(ask, 0.973)
+        self.assertAlmostEqual(bid, 0.972)
+
+    def test_one_sided_book_fallback(self):
+        m = {"outcomes": '["Yes", "No"]', "bestBid": None, "bestAsk": 0.001,
+             "outcomePrices": '["0.0005", "0.9995"]',
+             "endDate": "2027-05-30T23:59:00Z", "closed": False}
+        bid, ask, _, _ = self._quote(m, "No")
+        self.assertAlmostEqual(ask, 0.9995, places=3)
+        self.assertLess(bid, ask)
+
+
 if __name__ == "__main__":
     unittest.main()

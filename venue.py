@@ -74,9 +74,18 @@ def gamma_quote(slug, outcome):
     m = rows[0]
     try:
         outcomes = json.loads(m["outcomes"])
-        yes_bid = float(m["bestBid"])
-        yes_ask = float(m["bestAsk"])
-    except (KeyError, TypeError, ValueError):
+        if m.get("bestBid") is None or m.get("bestAsk") is None:
+            # One-sided book (e.g. a 0.9995 favourite with no Yes bid):
+            # fall back to the last outcome prices widened by a tick so
+            # the spread guard still sees a sane, conservative quote.
+            prices = [float(p) for p in json.loads(m["outcomePrices"])]
+            yes_mid = prices[0]
+            yes_bid = max(0.0, yes_mid - 0.001)
+            yes_ask = min(1.0, yes_mid + 0.001)
+        else:
+            yes_bid = float(m["bestBid"])
+            yes_ask = float(m["bestAsk"])
+    except (KeyError, TypeError, ValueError, IndexError):
         return None
     if outcomes and outcomes[0].lower() != "yes":
         yes_bid, yes_ask = 1 - yes_ask, 1 - yes_bid
